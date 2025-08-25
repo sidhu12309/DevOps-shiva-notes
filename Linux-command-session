@@ -222,3 +222,575 @@ Choose Personal account
 Build errors
 Deployment errors
 Testing errors
+
+------------------------------------------------------------------------------------------------------------------------
+
+Session-02
+--------------
+Recap
+what is devops?
+waterfall vs agile vs devops
+SDLC
+what is computer
+client server architecture
+Linux advantages
+
+Create Linux Server
+Connect to it
+Create firewall/Security group
+Command syntax
+few commands
+
+Authentication
+---------------
+1. What you know -> Username and password --> private systems
+2. What you have --> username and tokens(RSA, Authenticator) --> Public systems
+3. What you are --> Fingerprints, palm, retina, face, etc --> Public systems
+
+lock and key are pair
+
+box and lock are public
+key is private
+
+key based mechanism
+key pair == public key and private key
+
+box = server == node == Ip address
+public key is inside server
+
+while authenticating user should send his username and private-key
+
+Delhi --> Hyderbad(DTDC)
+--------------------
+flat no, apartment name, street name, city, pincode
+
+Pincode(HYD DTDC)
+Streetname
+apartment name
+if no flat no, letter is stuck apartment name
+
+Server --> it has lot of services, every service has protocol
+
+I can open google in browser using HTTP-80/HTTPS-443
+
+SSH protocol is used to connect to servers with particular number. port no 22
+
+0-65,535 ports == 65,536 ports
+
+ssh --> 22
+http --> 80
+https  --> 443
+mysql --> 3306
+
+what is the protocol, port, username, password/private-key
+
+ssh-keygen -f <file-name>, I should have some client to connect Linux server
+gitbash, putty, mobaxterm
+
+Gitbash --> git, Linux server, Mini Linux in windows
+
+/c/Users/ramesh
+
+present working directory == pwd
+
+.xls
+.doc
+
+ssh-rsa <random-code> laptop-username@laptop-name
+
+internet --> 0.0.0.0/0 --> public
+
+1. import public key
+2. create firewall
+
+OS, CPU, RAM, HD
+
+Amazon Linux 2023 == RedHat == CentOs
+
+98.81.6.228
+ec2-user
+ssh
+22
+private-key
+
+/home/<user-name> == Landing Directory
+$ --> normal user
+
+command-name <options> <inputs>
+
+pwd
+clear
+cd --> change directory
+
+cd /
+
+/ --> root directory
+
+ls -l --> l for lenghty format
+ls -lr --> reverse order
+
+ls -lt --> based on time, latest on top
+ls -ltr --> latest on down
+
+hidden files starts with .
+ls -la --> a means all
+
+
+CRUD --> Create Read Update Delete
+
+sign up --> creating profile in amazon
+Login --> reading my account
+password change --> updating the profile
+account delete --> deleting the account
+
+placing order --> creating order
+changing order details --> updating order
+cancelling order --> deleting the order
+
+CRUD
+
+create, read, update and delete
+
+touch --> create file
+
+touch file-name --> creates the file
+cat > devops.txt --> adding text
+enter the text
+ctrl+D
+
+cat file-name --> reading the text
+
+
+cat >> file-name --> append/add the text
+
+
+cd .. --> one step back
+
+rm --> remove file
+
+mkdir --> create directory
+mkdir devops
+
+d--> directory
+- --> file
+
+rmdir --> remove only empty directory
+
+rm -r --> delete folder and content inside folder
+
+mv <old-file-name> <new-file-name>
+command-name <options> <inputs>
+mv awss.txt aws.txt
+
+-<single-char> or --<word> == Options
+
+absolute(complete) path and relative path
+
+cd .. --> relative path
+cd /home/ec2-user --> absolute
+
+
+1. Create AWS account
+2. Install gitbash and notepad++
+3. create keypairs
+4. Import public key into AWS
+5. Create security group
+6. launch instance
+7. connect to instance from gitbash
+
+------------------------------------------------------------------------------------------------------
+session-03
+---------------
+
+Recap
+-----------
+created keys
+imported public key into AWS
+created SG
+Created EC2
+Connected to EC2
+practiced few commands
+absoulte path and relative path
+ports
+protocols, SSH 22
+
+<command-name> <options> <inputs>
+-<single-char>
+--<word>
+
+ssh -i <private-key-path> ec2-user@IP
+
+clear
+pwd
+cd
+ls -l
+ls -ltr
+ls -la
+cat
+touch
+mkdir
+rmdir
+rm
+mv
+uname
+
+how to copy files
+
+which file to copy, where to copy
+ctrl c and ctrl v
+
+cp <source-file> <destination-file>
+
+/etc/passwd
+
+how to cut the file
+
+grep <word-to-find> <file>
+DevOps devops both are different
+
+How to download the files?
+
+curl and wget
+
+wget <URL>
+
+curl <URL>
+
+wget is used to download the files, curl is used to show the text directly on the terminal. curl is used to run the scripts
+
+https://raw.githubusercontent.com/daws-81s/notes/main/session-02.txt
+
+Sivakumar Reddy
+
+cut command, delimiter
+
+cut -d "/" -f1
+
+https:
+
+raw.githubusercontent.com
+daws-81s
+notes
+main
+session-02.txt
+
+awk command
+
+awk -F "/" '{print $1F}'
+
+awk -F "/" '{print $NF}'
+
+/etc/passwd
+
+ec2-user:x:1000:1000:EC2 Default User:/home/ec2-user:/bin/bash
+
+How to get list of users in linux server?
+
+head and tail
+
+head <file-name> --> first 10lines
+tail <file-name> --> last 10 lines
+
+root:x:0:0:root:/root:/bin/bash
+bin:x:1:1:bin:/bin:/sbin/nologin
+daemon:x:2:2:daemon:/sbin:/sbin/nologin
+adm:x:3:4:adm:/var/adm:/sbin/nologin
+lp:x:4:7:lp:/var/spool/lpd:/sbin/nologin
+sync:x:5:0:sync:/sbin:/bin/sync
+shutdown:x:6:0:shutdown:/sbin:/sbin/shutdown
+halt:x:7:0:halt:/sbin:/sbin/halt
+mail:x:8:12:mail:/var/spool/mail:/sbin/nologin
+operator:x:11:0:operator:/root:/sbin/nologin
+games:x:12:100:games:/usr/games:/sbin/nologin
+ftp:x:14:50:FTP User:/var/ftp:/sbin/nologin
+nobody:x:65534:65534:Kernel Overflow User:/:/sbin/nologin
+dbus:x:81:81:System message bus:/:/sbin/nologin
+systemd-network:x:192:192:systemd Network Management:/:/usr/sbin/nologin
+systemd-oom:x:999:999:systemd Userspace OOM Killer:/:/usr/sbin/nologin
+systemd-resolve:x:193:193:systemd Resolver:/:/usr/sbin/nologin
+sshd:x:74:74:Privilege-separated SSH:/usr/share/empty.sshd:/sbin/nologin
+rpc:x:32:32:Rpcbind Daemon:/var/lib/rpcbind:/sbin/nologin
+libstoragemgmt:x:997:997:daemon account for libstoragemgmt:/:/usr/sbin/nologin
+systemd-coredump:x:996:996:systemd Core Dumper:/:/usr/sbin/nologin
+systemd-timesync:x:995:995:systemd Time Synchronization:/:/usr/sbin/nologin
+chrony:x:994:994:chrony system user:/var/lib/chrony:/sbin/nologin
+ec2-instance-connect:x:993:993::/home/ec2-instance-connect:/sbin/nologin
+rpcuser:x:29:29:RPC Service User:/var/lib/nfs:/sbin/nologin
+tcpdump:x:72:72::/:/sbin/nologin
+ec2-user:x:1000:1000:EC2 Default User:/home/ec2-user:/bin/bash
+
+How to get lines in between the 5-10
+
+cat file name | head -n 10 | tail -n 5
+
+tail -f <log-file> --> How to see running log
+
+/var/log/messages
+
+
+Editor
+-----------
+vim --> visually improved
+
+vim <file-name>
+
+Colon/Command Mode
+---------------
+:q --> Quit
+:wq --> write and quit
+:q! --> dont save the changes and exit
+:set nu
+:set nonu
+:/<word-to-find> --> search from top
+:?<word-to-find> --> search from bottom
+
+------------------------------------------------------------------------------------------------------
+session-04
+---------------
+
+Recap
+-------
+vim editor
+
+Esc
+command/colon mode
+insert mode
+
+
+Esc --> Mode
+:
+i
+
+:q --> quit
+:q! --> force quit without changes
+:wq --> write and quit
+:/ --> search from top
+:? --> search from bottom
+:set nu
+:set nonu
+:noh
+:%d
+:1d --> delete 1st line
+:s/word-to-find/word-to-replace/g
+:%s/word-to-find/word-to-replace/g
+
+
+u
+yy
+dd
+p
+shift+g --> takes bottom
+gg --> takes to top
+
+insert
+
+awk, cut commands
+
+chmod ugo+rwx file-name
+R -> 4
+W -> 2
+X -> 1 
+
+Linux Administration
+--------------------------
+sudo su --> super user access
+
+create user
+useradd <user-name>
+
+id --> gives all info about current user
+
+useradd ramesh
+id ramesh --> displays ramesh information
+
+when you create user, by default a group will be created on the same username
+
+/etc/passwd --> users info
+/etc/group --> group info
+
+passwd <user-name>
+
+passwd ramesh --> setup the password for ramesh
+
+create devops group and add ramesh to devops group
+
+groupadd devops
+every user have atleast one primary group and multiple secondary groups
+
+usermod -g devops ramesh --> adding ramesh to devops group
+
+ramesh primary --> devops
+ramesh secondary --> testing
+
+usermod -aG testing ramesh --> adding ramesh to testing group as secondary
+
+gpasswd -d ramesh testing --> delete ramesh from testing
+
+created his user
+created group
+added him to group
+you can remove from group
+
+if employee leaves the organisation
+-------------------------------------
+1. remove him from the group
+2. then delete the user
+
+a user must have atleast one primary and one secondary group
+
+usermod -g ramesh ramesh
+userdel ramesh --> ramesh user and ramesh group both will be deleted
+
+groupdel
+
+suresh, suresh123
+
+inform suresh, that his user is creatd
+
+18.212.106.66 --> he should login with username and password
+
+by default, linux OS will not allow password authentication, it will only allow key based authentication
+
+systemctl restart sshd
+
+/home/suresh
+
+.ssh --> authorized_keys --> public key
+
+Linux admins will ask for suresh public key... Suresh generates key pair and send public key to Linux admin
+
+400 --> read access only to user, even suresh should not have write access
+
+Ownership
+-------------------
+chown --> change ownership
+
+private key, suresh
+
+/home/suresh --> authorized_keys
+
+directory --> 700
+authorized_keys --> 400
+
+directory --> 600
+
+------------------------------------------------------------------------------------------------------
+session-05
+---------------
+
+Recap
+---------
+CRUD
+creating user
+reading user
+updating user
+deleting user
+
+useradd <username>
+
+ssh -i ramesh ramesh@IP
+
+.ssh --> 600
+authorized_keys --> 400
+
+Package management
+------------------------
+A software have lot of dependencies on other softwares
+
+rpm --> redhat package manager
+
+identify the dependencies, install the dependencies and finally install the package you want
+
+yum --> dnf
+
+/etc/yum.repos.d/
+dnf install 
+
+dnf list installed
+
+how can check cpuinfo, memory info, OS
+/etc/os-release
+/proc/cpuinfo
+/proc/meminfo
+
+Service Management
+---------------------------
+serive start, service stop, service restart, status check, enable, disable
+
+systemctl status sshd
+
+HTTP --> 80
+
+Nginx --> install this package
+start the service
+
+dnf install nginx -y
+
+http://54.198.23.187:80
+
+SG --> port no 80 allowed
+forward request to Linux Server
+
+enable --> by default enabled services will start automatically
+
+Process Management
+--------------------------------
+a sequence of steps to be executed to complete a task...
+
+Marriage
+----------
+Father is a responsible person to make marriage success
+
+sub tasks
+
+
+Office
+---------
+Delivery manager
+
+1. Team Lead
+2. Senior Engineer
+3. Junior Engineer
+4. Freshers/Trainees
+
+Freshers/Trainees --> JE
+JE --> SE
+SE --> TL
+TL --> DM
+
+TaskID
+
+every process should have an ID for tracking purpose.
+
+DM --> 001
+TL --> 002
+SE --> 003
+JE -->004
+Trainees --> 005
+
+Child 005 --> 004(Parent)
+004 --> 003
+003 --> 002
+002 --> 001
+001 --> Root Process
+
+nginx --> PID should be there
+
+ps -ef | grep nginx
+
+foreground --> BLOCKS the screen, runs in foreground
+background --> runs in background, you can do other works
+
+
+top
+
+kill --> request
+kill -9 --> order
+
+Network Management
+-----------------------
+ports check
+
+netstat --> network statistics
+
+netstat -lntp --> it will tell you what ports are open
